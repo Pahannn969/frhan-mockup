@@ -72,12 +72,18 @@ function draw(ctx, side, color) {
   for (const p of placementsFor(side, key)) {
     cA.globalCompositeOperation = 'source-over'; cA.globalAlpha = 1; cA.clearRect(0, 0, S, S);
     drawArt(cA, p);
-    cT.globalAlpha = p.s.op / 100;
     if (color === 'black') {
       cA.globalCompositeOperation = 'multiply'; cA.drawImage(blend, 0, 0);
       cA.globalCompositeOperation = 'destination-in'; drawArt(cA, p);
+      cT.globalAlpha = p.s.op / 100;
       cT.globalCompositeOperation = 'screen'; cT.drawImage(scrA, 0, 0);
     } else {
+      // 1. Gambar tekstur kaos putih di atas artwork dengan mode multiply
+      cA.globalCompositeOperation = 'multiply'; cA.drawImage(mock, 0, 0);
+      // 2. Potong (clip) tekstur tersebut agar hanya berada di dalam area artwork
+      cA.globalCompositeOperation = 'destination-in'; drawArt(cA, p);
+      // 3. Tempel ke kaos putih dengan multiply agar menyatu sempurna dengan kain
+      cT.globalAlpha = p.s.op / 100;
       cT.globalCompositeOperation = 'multiply'; cT.drawImage(scrA, 0, 0);
     }
   }
