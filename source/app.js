@@ -7,10 +7,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const S = 2048;
 
 const TEMPLATES = {
-  hd: { label: 'Hitam Depan',    realWidthCm: 52, shirtChestWidthPx: META.hd.body, centerX: META.hd.cx, centerY: META.hd.cy },
-  hb: { label: 'Hitam Belakang', realWidthCm: 52, shirtChestWidthPx: META.hb.body, centerX: META.hb.cx, centerY: META.hb.cy },
-  pd: { label: 'Putih Depan',    realWidthCm: 52, shirtChestWidthPx: META.pd.body, centerX: META.pd.cx, centerY: META.pd.cy },
-  pb: { label: 'Putih Belakang', realWidthCm: 52, shirtChestWidthPx: META.pb.body, centerX: META.pb.cx, centerY: META.pb.cy }
+  hd: { label: 'Hitam Depan',    realWidthCm: 52, shirtChestWidthPx: 972, centerX: 1030, centerY: META.hd.cy },
+  hb: { label: 'Hitam Belakang', realWidthCm: 52, shirtChestWidthPx: 959, centerX: 1026, centerY: META.hb.cy },
+  pd: { label: 'Putih Depan',    realWidthCm: 52, shirtChestWidthPx: 972, centerX: 1029, centerY: META.pd.cy },
+  pb: { label: 'Putih Belakang', realWidthCm: 52, shirtChestWidthPx: 959, centerX: 1027, centerY: META.pb.cy }
 };
 const bkey = (view, color) => (color === 'black' ? 'h' : 'p') + (view === 'back' ? 'b' : 'd');   // lengan memakai foto depan
 
